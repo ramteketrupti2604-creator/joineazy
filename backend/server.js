@@ -9,7 +9,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const JWT_SECRET = 'joineazy_secret_123';
+const JWT_SECRET = process.env.JWT_SECRET || 'joineazy_secret_123';
+const PORT = process.env.PORT || 5000;
 const DB_FILE = path.join(__dirname, 'db.json');
 
 // ---------- PERSISTENCE - DB.JSON ME SAVE ----------
@@ -42,24 +43,29 @@ function auth(req,res,next){
 }
 
 app.post('/api/auth/register', async(req,res)=>{
-  const {name,email,password,role} = req.body;
-  if(users.find(u=>u.email===email)) return res.status(400).json({msg:'Email already exists'});
-  const hash = await bcrypt.hash(password,10);
-  const user = {id: nextId++, name, email, password: hash, role: role||'student'};
-  users.push(user);
-  saveDB();
-  const out = {id:user.id, name:user.name, email:user.email, role:user.role};
-  res.json({token: jwt.sign(out, JWT_SECRET), user: out});
+  try{
+    const {name,email,password,role} = req.body;
+    if(!name || !email || !password) return res.status(400).json({msg:'Name, Email, Password sab bharo'});
+    if(users.find(u=>u.email===email)) return res.status(400).json({msg:'Email already exists'});
+    const hash = await bcrypt.hash(password,10);
+    const user = {id: nextId++, name, email, password: hash, role: role||'student'};
+    users.push(user);
+    saveDB();
+    const out = {id:user.id, name:user.name, email:user.email, role:user.role};
+    res.json({token: jwt.sign(out, JWT_SECRET), user: out});
+  }catch(e){ console.log('Register error', e.message); res.status(500).json({msg:'Register failed: '+e.message}); }
 });
 
 app.post('/api/auth/login', async(req,res)=>{
-  const {email,password} = req.body;
-  const u = users.find(x=>x.email===email);
-  if(!u) return res.status(400).json({msg:'User not found'});
-  const ok = await bcrypt.compare(password, u.password);
-  if(!ok) return res.status(400).json({msg:'Wrong password'});
-  const out = {id:u.id, name:u.name, email:u.email, role:u.role};
-  res.json({token: jwt.sign(out, JWT_SECRET), user: out});
+  try{
+    const {email,password} = req.body;
+    const u = users.find(x=>x.email===email);
+    if(!u) return res.status(400).json({msg:'User not found'});
+    const ok = await bcrypt.compare(password, u.password);
+    if(!ok) return res.status(400).json({msg:'Wrong password'});
+    const out = {id:u.id, name:u.name, email:u.email, role:u.role};
+    res.json({token: jwt.sign(out, JWT_SECRET), user: out});
+  }catch(e){ console.log('Login error', e.message); res.status(500).json({msg:'Login failed'}); }
 });
 
 app.get('/api/groups', auth, (req,res)=>res.json(groups));
@@ -112,4 +118,4 @@ app.get('/api/analytics', auth, (req,res)=>{
 });
 
 app.get('/', (req,res)=>res.send('Joineazy Backend Running'));
-app.listen(5000, ()=>console.log('Server on 5000'));
+app.listen(PORT, ()=>console.log('Server on '+PORT));
