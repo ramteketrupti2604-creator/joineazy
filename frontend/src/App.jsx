@@ -126,7 +126,7 @@ export default function App(){
             <div className="w-8 h-8 md:w-9 md:h-9 min-w-[32px] min-h-[32px] bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-md border-2 border-white">
               <span className="text-white font-black text-[13px] md:text-[15px] leading-none">{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
             </div>
-            <span className="hidden md:block text-white text-sm font-bold capitalize max-w-[140px] truncate">{user.name}</span>
+            <span className="block text-white text-[13px] font-bold capitalize max-w-[70px] truncate">{user.name}</span>
             <button onClick={logout} className="bg-white text-red-600 hover:bg-red-50 px-2.5 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-bold transition shadow shrink-0">Logout</button>
           </div>
         </div>

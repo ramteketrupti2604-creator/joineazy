@@ -55,6 +55,13 @@
       "email": "ruchita@gmail.com",
       "password": "$2a$10$VCuox2xFf320L/tThClyrui0yeWI7scQXVFHRcNPKqG8rqvBDheom",
       "role": "student"
+    },
+    {
+      "id": 111,
+      "name": "falguni7",
+      "email": "falguni7@gmail.com",
+      "password": "$2a$10$/WhkMbUo04rDf3UywznWqurPqiLs61cC3OYL.xwm2I/b.TueYyp5y",
+      "role": "student"
     }
   ],
   "groups": [
@@ -101,5 +108,5 @@
       "confirmed_at": "2026-12-22T07:37:24.246Z"
     }
   ],
-  "nextId": 111
+  "nextId": 112
 }
