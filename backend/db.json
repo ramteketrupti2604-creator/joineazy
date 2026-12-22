@@ -1,0 +1,105 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@joineazy.com",
+      "password": "$2a$10$xr85I6vvtBv27mg2LkVSaOvNwHuyKSiebUf3i6I7zlCfL5a9hq3cO",
+      "role": "admin"
+    },
+    {
+      "id": 100,
+      "name": "ruchi5",
+      "email": "ruchi5@gmail.com",
+      "password": "$2a$10$Sd/wVdEysYRRA7I1TagdoOxaNLJPASiX76oIdOD/m9cZMPl5lvIF2",
+      "role": "student"
+    },
+    {
+      "id": 102,
+      "name": "ruchi6",
+      "email": "ruchi6@gmail.com",
+      "password": "$2a$10$vjSGPM3w4ih8N9oOfFrRDeW2A7/KXy2O6m3rcBJi4Ebaqe2a0niX2",
+      "role": "student"
+    },
+    {
+      "id": 103,
+      "name": "ruchi8",
+      "email": "ruchi8@gmail.com",
+      "password": "$2a$10$WR70K6OLtNyZfsh4Z/2WZuLsrjlvXJHc3QQ3bsyyNl19Whe3U2ogS",
+      "role": "student"
+    },
+    {
+      "id": 104,
+      "name": "admin",
+      "email": "admin5@gmail.com",
+      "password": "$2a$10$CDjIis3T6ngCjyAtT0pKaumyj4cmOkkkzZRzOli.05/gkpW/nz3YS",
+      "role": "admin"
+    },
+    {
+      "id": 105,
+      "name": "ruchi9",
+      "email": "ruchi9@gmail.com",
+      "password": "$2a$10$S1TZ3s/gipI9ZIbJ3egRw.fvmKCTZv1gZOcY1VreAPkaM4.NTCwGW",
+      "role": "student"
+    },
+    {
+      "id": 106,
+      "name": "yamini",
+      "email": "yamini123@gmail.com",
+      "password": "$2a$10$HkToqvz8p8FFhnQcXOz1HeiapPZO3qdaDvoyR9Leg2Zo3/EK8XGb2",
+      "role": "student"
+    },
+    {
+      "id": 109,
+      "name": "ruchita",
+      "email": "ruchita@gmail.com",
+      "password": "$2a$10$VCuox2xFf320L/tThClyrui0yeWI7scQXVFHRcNPKqG8rqvBDheom",
+      "role": "student"
+    }
+  ],
+  "groups": [
+    {
+      "id": 101,
+      "name": "fury",
+      "created_by": 100,
+      "members": [
+        "ruchi5@gmail.com",
+        "ruchi6@gmail.com"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "physics group",
+      "created_by": 106,
+      "members": [
+        "yamini123@gmail.com",
+        "ramteketrupti2604@gmail.com"
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "id": 108,
+      "title": "math project",
+      "description": "practice man perfect",
+      "due_date": "2026-12-23",
+      "onedrive_link": "",
+      "assigned_to": "group",
+      "group_id": "101",
+      "created_by": 1,
+      "created_at": "2026-12-22T07:35:35.724Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": 110,
+      "assignment_id": 108,
+      "group_id": 101,
+      "user_id": 109,
+      "user_name": "ruchita",
+      "status": "confirmed",
+      "confirmed_at": "2026-12-22T07:37:24.246Z"
+    }
+  ],
+  "nextId": 111
+}
