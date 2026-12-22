@@ -76,7 +76,7 @@ export default function App(){
 
   const inputCls = "w-full border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 p-3 rounded-xl outline-none transition";
   const btnPrimary = "w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 hover:from-indigo-700 hover:to-fuchsia-600 text-white p-3 rounded-xl font-bold shadow-lg shadow-indigo-200 active:scale-[0.98] transition";
-  const navBtn = (active) => active ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-5 md:px-7 py-2.5 rounded-full font-bold shadow-lg shadow-indigo-200 text-sm" : "bg-white text-gray-700 px-5 md:px-7 py-2.5 rounded-full font-semibold shadow-sm border border-gray-100 hover:shadow-md text-sm";
+  const navBtn = (active) => active ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-3 md:px-7 py-2.5 rounded-full font-bold shadow-lg shadow-indigo-200 text-xs md:text-sm whitespace-nowrap shrink-0" : "bg-white text-gray-700 px-3 md:px-7 py-2.5 rounded-full font-semibold shadow-sm border border-gray-100 hover:shadow-md text-xs md:text-sm whitespace-nowrap shrink-0";
 
   if(!user) return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center p-4">
@@ -113,27 +113,27 @@ export default function App(){
   return (
     <div className="min-h-screen bg-[#F3F4FF] pb-10">
       <header className="sticky top-0 z-20 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 shadow-lg shadow-indigo-200 w-full">
-        <div className="w-full px-2 md:px-3 py-3 flex justify-between items-center">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 min-w-[40px] bg-white rounded-xl flex items-center justify-center text-xl shadow">🎓</div>
+        <div className="w-full max-w-5xl mx-auto px-2 md:px-3 py-2.5 md:py-3 flex justify-between items-center gap-2">
+          <div className="flex items-center gap-1.5 md:gap-2.5 min-w-0 flex-1">
+            <div className="w-8 h-8 md:w-10 md:h-10 min-w-[32px] bg-white rounded-lg md:rounded-xl flex items-center justify-center text-base md:text-xl shadow shrink-0">🎓</div>
             <div className="min-w-0">
-              <h1 className="font-black text-xl leading-none text-white tracking-tight">Joineazy</h1>
+              <h1 className="font-black text-base md:text-xl leading-none text-white tracking-tight truncate">Joineazy</h1>
               <p className="text-[11px] text-white/70 font-medium hidden sm:block">Learn • Group • Submit</p>
             </div>
-            <span className="ml-1 bg-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase backdrop-blur">{user.role}</span>
+            <span className="hidden sm:inline-block ml-1 bg-white/20 text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase backdrop-blur shrink-0">{user.role}</span>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="w-9 h-9 min-w-[36px] min-h-[36px] bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-md border-2 border-white">
-              <span className="text-white font-black text-[15px] leading-none">{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
+          <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
+            <div className="w-8 h-8 md:w-9 md:h-9 min-w-[32px] min-h-[32px] bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-md border-2 border-white">
+              <span className="text-white font-black text-[13px] md:text-[15px] leading-none">{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</span>
             </div>
-            <span className="text-white text-sm font-bold capitalize max-w-[90px] md:max-w-[140px] truncate">{user.name}</span>
-            <button onClick={logout} className="bg-white text-red-600 hover:bg-red-50 px-3 md:px-4 py-2 rounded-full text-sm font-bold transition shadow">Logout</button>
+            <span className="hidden md:block text-white text-sm font-bold capitalize max-w-[140px] truncate">{user.name}</span>
+            <button onClick={logout} className="bg-white text-red-600 hover:bg-red-50 px-2.5 md:px-4 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-bold transition shadow shrink-0">Logout</button>
           </div>
         </div>
       </header>
 
       <div className="max-w-5xl mx-auto px-3 md:px-4 mt-4">
-        <div className="bg-white rounded-full p-1.5 shadow-sm border border-gray-100 flex gap-1.5 w-fit max-w-full overflow-x-auto">
+        <div className="bg-white rounded-full p-1.5 shadow-sm border border-gray-100 flex gap-1.5 w-fit max-w-full overflow-x-auto scrollbar-hide">
           <button onClick={()=>setView('dashboard')} className={navBtn(view==='dashboard')}>🏠 Dashboard</button>
           <button onClick={()=>setView('groups')} className={navBtn(view==='groups')}>👥 Groups ({groups.length})</button>
           <button onClick={()=>setView('assignments')} className={navBtn(view==='assignments')}>📚 Assignments ({assignments.length})</button>
